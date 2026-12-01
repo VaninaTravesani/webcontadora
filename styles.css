@@ -1,216 +1,267 @@
 /* ==========================================================================
-   ESTUDIO CONTABLE MARÍA LAURA GIRAUDO - SAN JUSTO, SANTA FE
-   Estilos UI/UX Vanguardistas, Mobile-First y Micro-Interacciones
+   ESTUDIO CONTABLE MARÍA LAURA GIRAUDO · GOBERNADOR CRESPO (DPTO. SAN JUSTO)
+   Identidad Visual: Cálida, Orgánica, Humana y Agro-Comercial
+   Regla Anti-Software / Anti-Portal Estatal:
+     - Fondo general principal exacto en marfil cálido / arena suave (#f7f0eb)
+     - Botonera de navegación en pills independientes en blanco puro con iconos y bordes sutiles
+     - Colores del logotipo (Magenta #c656a0, Lila #a76897, Naranja #f58144) en detalles clave y CTAs
+     - Tarjetas en blanco puro (#ffffff) y marfil claro (#fdfbf9) con bordes delicados y sombras suaves
    ========================================================================== */
 
 :root {
-  --brand-purple: #9333ea;
-  --brand-purple-light: #a855f7;
-  --brand-purple-dark: #6b21a8;
-  --brand-pink: #db2777;
-  --brand-pink-light: #ec4899;
-  --brand-orange: #f97316;
-  --brand-orange-light: #fb923c;
-  --brand-emerald: #10b981;
-  --brand-emerald-dark: #059669;
-  --brand-slate-dark: #0f172a;
+  /* Fondo Principal Exacto Solicitado (#f7f0eb) y Superficies Limpias */
+  --bg-ivory-sand: #f7f0eb;
+  --bg-ivory-light: #fbf7f4;
+  --surface-white: #ffffff;
+  --surface-cream: #fdfbf9;
+
+  /* Paleta Cálida Pastel y Tierra */
+  --earth-wheat: #ffe181;
+  --earth-sand: #fad3b2;
+  --earth-amber: #ffba7f;
+  --earth-terracotta: #ff9c97;
+
+  /* Tintes sutiles de la paleta tierra para fondos de iconos y etiquetas */
+  --earth-wheat-soft: #fff9e6;
+  --earth-sand-soft: #fdf3ea;
+  --earth-amber-soft: #fff1e5;
+  --earth-terracotta-soft: #fff0ef;
+
+  /* Identidad del Logotipo Oficial (Reservado para detalles clave y CTAs) */
+  --logo-magenta: #c656a0;
+  --logo-magenta-dark: #8f3971;
+  --logo-lila: #a76897;
+  --logo-lila-dark: #6e4263;
+  --logo-orange: #f58144;
+  --logo-orange-dark: #d96528;
+
+  /* Textos y Bordes Cálidos Armonizados con #f7f0eb */
+  --text-charcoal: #2a2421;
+  --text-earth-body: #544b45;
+  --text-earth-muted: #7a6f67;
+  --border-warm: #e5d9cf;
+  --border-warm-subtle: #ede3db;
 }
 
-/* Tipografías base */
+/* Tipografía Base y Lienzo General #f7f0eb */
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-ivory-sand);
+}
+
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  color: #1e293b;
-  background-color: #f8fafc;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-ivory-sand);
+  color: var(--text-charcoal);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
 }
 
-h1, h2, h3, h4, .font-heading {
-  font-family: 'Outfit', sans-serif;
+h1, h2, h3, .font-editorial {
+  font-family: 'Fraunces', Georgia, serif;
   letter-spacing: -0.02em;
 }
 
 /* --------------------------------------------------------------------------
-   GRADIENTES DE IDENTIDAD VISUAL (Lila, Rosado y Acentos Naranjas)
+   LIENZO PRINCIPAL (#f7f0eb) CON ATMÓSFERA CÁLIDA DE CAMPO
    -------------------------------------------------------------------------- */
-.brand-gradient {
-  background: linear-gradient(135deg, #8b5cf6 0%, #d946ef 50%, #f97316 100%);
+.bg-organic-canvas {
+  background-color: var(--bg-ivory-sand);
+  background-image:
+    radial-gradient(circle at 10% 14%, rgba(250, 211, 178, 0.35) 0%, transparent 45%),
+    radial-gradient(circle at 90% 20%, rgba(255, 225, 129, 0.22) 0%, transparent 42%),
+    radial-gradient(circle at 50% 88%, rgba(198, 86, 160, 0.05) 0%, transparent 50%);
 }
 
-.brand-gradient-hover {
-  background-size: 200% 200%;
-  background-image: linear-gradient(135deg, #8b5cf6 0%, #ec4899 50%, #f97316 100%);
-  transition: all 0.4s ease;
-}
-.brand-gradient-hover:hover {
-  background-position: right center;
-}
-
-.brand-text-gradient {
-  background: linear-gradient(135deg, #7e22ce 0%, #c026d3 50%, #ea580c 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.brand-border-gradient {
-  border-image: linear-gradient(135deg, #8b5cf6, #ec4899, #f97316) 1;
+.bg-warm-section {
+  background-color: var(--bg-ivory-light);
 }
 
 /* --------------------------------------------------------------------------
-   GLASSMORPHISM PREMIUM (Navbar, Cards y Floating Action Bar)
+   HEADER Y BOTONERA DE NAVEGACIÓN EN PILLS DEFINIDAS
    -------------------------------------------------------------------------- */
-.glass-navbar {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(226, 232, 240, 0.7);
-  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04);
+.warm-header {
+  background: rgba(247, 240, 235, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-warm);
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-.glass-floating-bar {
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  box-shadow: 0 16px 36px -4px rgba(15, 23, 42, 0.16),
-              0 0 0 1px rgba(147, 51, 234, 0.08);
+.warm-header.scrolled {
+  background: rgba(247, 240, 235, 0.97);
+  box-shadow: 0 6px 24px -6px rgba(42, 36, 33, 0.07);
 }
 
-.glass-card {
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(241, 245, 249, 1);
+/* Botones de navegación estilo Pill en blanco puro que destacan sobre #f7f0eb */
+.nav-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: 9999px;
+  background-color: var(--surface-white);
+  border: 1px solid var(--border-warm);
+  color: var(--text-charcoal);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  box-shadow: 0 2px 6px -1px rgba(42, 36, 33, 0.04),
+              0 1px 2px -1px rgba(42, 36, 33, 0.02);
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-pill-btn svg {
+  color: var(--logo-lila-dark);
+  transition: color 0.22s ease, transform 0.22s ease;
+}
+
+.nav-pill-btn:hover {
+  background-color: var(--surface-white);
+  border-color: rgba(198, 86, 160, 0.45);
+  color: var(--logo-magenta-dark);
+  transform: translateY(-1.5px);
+  box-shadow: 0 6px 14px -3px rgba(167, 104, 151, 0.12),
+              0 2px 5px -1px rgba(42, 36, 33, 0.04);
+}
+
+.nav-pill-btn:hover svg {
+  color: var(--logo-magenta);
+  transform: scale(1.08);
+}
+
+/* Pills de Redes Sociales (Instagram y LinkedIn) en la barra superior */
+.social-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: 9999px;
+  background-color: var(--surface-white);
+  border: 1px solid var(--border-warm);
+  color: var(--text-earth-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  box-shadow: 0 2px 6px -1px rgba(42, 36, 33, 0.04);
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.social-pill-btn:hover {
+  transform: translateY(-1.5px);
+  border-color: var(--logo-lila);
+  color: var(--logo-magenta-dark);
+  box-shadow: 0 6px 14px -3px rgba(167, 104, 151, 0.14);
 }
 
 /* --------------------------------------------------------------------------
-   TARJETAS MODERNAS, SOFT SHADOWS Y ELEVACIÓN SUAVE
+   TARJETAS Y CONTENEDORES (Blanco puro / Marfil claro, bordes delicados, sombra suave)
    -------------------------------------------------------------------------- */
-.modern-card {
+.card-organic {
+  background-color: var(--surface-white);
+  border: 1px solid var(--border-warm);
+  border-radius: 1.25rem;
+  box-shadow: 0 8px 26px -6px rgba(42, 36, 33, 0.045),
+              0 2px 6px -1px rgba(42, 36, 33, 0.025);
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
               box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
               border-color 0.3s ease;
-  box-shadow: 0 4px 18px -4px rgba(15, 23, 42, 0.05);
 }
 
-.modern-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 20px 30px -10px rgba(147, 51, 234, 0.12),
-              0 4px 12px -2px rgba(15, 23, 42, 0.04);
-  border-color: rgba(192, 132, 252, 0.4);
+.card-organic:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 34px -8px rgba(42, 36, 33, 0.08),
+              0 4px 10px -2px rgba(167, 104, 151, 0.06);
+  border-color: #d6c5b8;
 }
 
-.agro-card {
+.card-ivory {
+  background-color: var(--surface-cream);
+  border: 1px solid var(--border-warm);
+  border-radius: 1.25rem;
+  box-shadow: 0 4px 18px -4px rgba(42, 36, 33, 0.035);
+}
+
+/* Acento superior orgánico con los tonos del logotipo y tierra */
+.service-card-accent {
   position: relative;
   overflow: hidden;
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.agro-card::before {
+.service-card-accent::before {
   content: '';
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, #10b981, #f59e0b);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.agro-card:hover::before {
-  opacity: 1;
+  height: 3px;
+  background: linear-gradient(90deg, var(--logo-lila), var(--logo-magenta), var(--logo-orange), var(--earth-wheat));
+  opacity: 0.9;
 }
 
 /* --------------------------------------------------------------------------
-   MICRO-INTERACCIONES Y PULSOS DINÁMICOS
+   BOTÓN PRINCIPAL DE ACCIÓN (CTA Naranja Cálido del Logotipo)
    -------------------------------------------------------------------------- */
-.interactive-btn {
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.2s ease,
-              background-color 0.2s ease;
+.btn-whatsapp-warm {
+  background: linear-gradient(135deg, #f58144 0%, #e56b2c 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 8px 22px -4px rgba(245, 129, 68, 0.38),
+              0 2px 6px -1px rgba(42, 36, 33, 0.08);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.interactive-btn:active {
-  transform: scale(0.96);
+.btn-whatsapp-warm:hover {
+  background: linear-gradient(135deg, #e06d30 0%, #cc591e 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -4px rgba(245, 129, 68, 0.48),
+              0 4px 10px -2px rgba(42, 36, 33, 0.1);
 }
 
-/* Pulso sutil y elegante para WhatsApp */
-@keyframes pulseRadar {
-  0% {
-    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5);
-  }
-  70% {
-    box-shadow: 0 0 0 12px rgba(16, 185, 129, 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
-  }
+.btn-whatsapp-warm:active {
+  transform: translateY(0);
 }
 
-.animate-wa-pulse {
-  animation: pulseRadar 2.4s infinite cubic-bezier(0.4, 0, 0.6, 1);
-}
-
-/* Destello sutil de brillo en botones principales */
-.shimmer-btn {
+/* Marco de retrato editorial para Laura */
+.portrait-frame {
   position: relative;
-  overflow: hidden;
+  background-color: var(--surface-white);
+  padding: 0.625rem;
+  border-radius: 1.5rem;
+  border: 1px solid var(--border-warm);
+  box-shadow: 0 16px 40px -10px rgba(42, 36, 33, 0.09),
+              0 4px 12px -2px rgba(42, 36, 33, 0.04);
 }
 
-.shimmer-btn::after {
+.portrait-frame::after {
   content: '';
   position: absolute;
-  top: -50%;
-  left: -60%;
-  width: 40%;
-  height: 200%;
-  background: linear-gradient(
-    60deg,
-    rgba(255, 255, 255, 0) 20%,
-    rgba(255, 255, 255, 0.25) 50%,
-    rgba(255, 255, 255, 0) 80%
-  );
-  transform: rotate(25deg);
-  animation: shimmerSweep 4.5s infinite;
+  inset: -8px;
+  border-radius: 1.85rem;
+  border: 1px solid rgba(245, 129, 68, 0.28);
+  pointer-events: none;
+  z-index: -1;
 }
 
-@keyframes shimmerSweep {
-  0%, 65% {
-    left: -60%;
-  }
-  100% {
-    left: 140%;
-  }
+/* Iconos minimalistas de línea fina */
+.icon-line-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.875rem;
+  border: 1px solid var(--border-warm);
+  transition: transform 0.25s ease, background-color 0.25s ease;
 }
 
-/* Leve flotación estética */
-@keyframes floatGentle {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
+.card-organic:hover .icon-line-box {
+  transform: scale(1.04);
 }
 
-.animate-float {
-  animation: floatGentle 5s ease-in-out infinite;
-}
-
-/* Fondos ambientales de malla (Mesh gradients suaves) */
-.bg-mesh-radial {
-  background-image: 
-    radial-gradient(circle at 10% 20%, rgba(168, 85, 247, 0.08) 0%, transparent 40%),
-    radial-gradient(circle at 90% 30%, rgba(249, 115, 22, 0.07) 0%, transparent 45%),
-    radial-gradient(circle at 50% 85%, rgba(236, 72, 153, 0.06) 0%, transparent 50%);
-}
-
-/* --------------------------------------------------------------------------
-   AJUSTES MOBILE-FIRST Y SAFE AREA (Evita solapamiento con la barra inferior)
-   -------------------------------------------------------------------------- */
+/* Safe area para móvil */
 .mobile-safe-bottom {
-  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
 }
 
 @media (min-width: 768px) {
@@ -219,17 +270,17 @@ h1, h2, h3, h4, .font-heading {
   }
 }
 
-/* Barra de scroll estética */
+/* Scrollbar sobrio en tonos arena #f7f0eb */
 ::-webkit-scrollbar {
-  width: 9px;
+  width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: #f7f0eb;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 6px;
+  background: #d5c7bc;
+  border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #a76897;
 }
